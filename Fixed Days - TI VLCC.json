@@ -1,0 +1,138 @@
+{
+    "pool": "TI VLCC",
+    "segment": "VLCC",
+    "months": [
+        {
+            "month": "202601",
+            "spotDays": 49.4321025000029,
+            "periodDays": 0,
+            "fixedDays": 49.4321025000029,
+            "unfixedDays": 0,
+            "totalDays": 49.4321025000029,
+            "fixedSpotRates": 98916.5092367072,
+            "weightedAvgTotal": 98916.5092367072,
+            "freeRates": 76000
+        },
+        {
+            "month": "202602",
+            "spotDays": 22.3115016666657,
+            "periodDays": 0,
+            "fixedDays": 22.3115016666657,
+            "unfixedDays": 0,
+            "totalDays": 22.3115016666657,
+            "fixedSpotRates": 93992.4550318722,
+            "weightedAvgTotal": 93992.4550318722,
+            "freeRates": 76000
+        },
+        {
+            "month": "202603",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 76000
+        },
+        {
+            "month": "202604",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 66000
+        },
+        {
+            "month": "202605",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 66000
+        },
+        {
+            "month": "202606",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 66000
+        },
+        {
+            "month": "202607",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 56000
+        },
+        {
+            "month": "202608",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 56000
+        },
+        {
+            "month": "202609",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 56000
+        },
+        {
+            "month": "202610",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 71000
+        },
+        {
+            "month": "202611",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 71000
+        },
+        {
+            "month": "202612",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 71000
+        }
+    ]
+}

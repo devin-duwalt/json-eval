@@ -1,0 +1,138 @@
+{
+    "pool": "SUEZMAX",
+    "segment": "VLCC",
+    "months": [
+        {
+            "month": "202601",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 150000
+        },
+        {
+            "month": "202602",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 0,
+            "totalDays": 0,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 0,
+            "freeRates": 150000
+        },
+        {
+            "month": "202603",
+            "spotDays": 43.9960609722248,
+            "periodDays": 0,
+            "fixedDays": 43.9960609722248,
+            "unfixedDays": 0,
+            "totalDays": 43.9960609722248,
+            "fixedSpotRates": 131083.345758729,
+            "weightedAvgTotal": 131083.345758729,
+            "freeRates": 150000
+        },
+        {
+            "month": "202604",
+            "spotDays": 232.750272499998,
+            "periodDays": 0,
+            "fixedDays": 232.750272499998,
+            "unfixedDays": 0,
+            "totalDays": 232.750272499998,
+            "fixedSpotRates": 110808.236614843,
+            "weightedAvgTotal": 110808.236614843,
+            "freeRates": 80000
+        },
+        {
+            "month": "202605",
+            "spotDays": 278.8109,
+            "periodDays": 0,
+            "fixedDays": 278.8109,
+            "unfixedDays": 0,
+            "totalDays": 278.8109,
+            "fixedSpotRates": 118675.104003648,
+            "weightedAvgTotal": 118675.104003648,
+            "freeRates": 80000
+        },
+        {
+            "month": "202606",
+            "spotDays": 303.630966111114,
+            "periodDays": 0,
+            "fixedDays": 303.630966111114,
+            "unfixedDays": 0,
+            "totalDays": 303.630966111114,
+            "fixedSpotRates": 87513.8866293905,
+            "weightedAvgTotal": 87513.8866293905,
+            "freeRates": 80000
+        },
+        {
+            "month": "202607",
+            "spotDays": 337.495357500001,
+            "periodDays": 0,
+            "fixedDays": 337.495357500001,
+            "unfixedDays": 14.7777366666628,
+            "totalDays": 352.273094166664,
+            "fixedSpotRates": 91083.3105133216,
+            "weightedAvgTotal": 91247.6143071613,
+            "freeRates": 95000
+        },
+        {
+            "month": "202608",
+            "spotDays": 204.125622499999,
+            "periodDays": 0,
+            "fixedDays": 204.125622499999,
+            "unfixedDays": 168.878777500001,
+            "totalDays": 373.0044,
+            "fixedSpotRates": 97163.1486983937,
+            "weightedAvgTotal": 96183.7771206444,
+            "freeRates": 95000
+        },
+        {
+            "month": "202609",
+            "spotDays": 44.0420281944469,
+            "periodDays": 0,
+            "fixedDays": 44.0420281944469,
+            "unfixedDays": 316.929971805553,
+            "totalDays": 360.972,
+            "fixedSpotRates": 117162.253435005,
+            "weightedAvgTotal": 97704.0063789905,
+            "freeRates": 95000
+        },
+        {
+            "month": "202610",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 373.0044,
+            "totalDays": 373.0044,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 100000,
+            "freeRates": 100000
+        },
+        {
+            "month": "202611",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 360.972,
+            "totalDays": 360.972,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 100000,
+            "freeRates": 100000
+        },
+        {
+            "month": "202612",
+            "spotDays": 0,
+            "periodDays": 0,
+            "fixedDays": 0,
+            "unfixedDays": 373.0044,
+            "totalDays": 373.0044,
+            "fixedSpotRates": 0,
+            "weightedAvgTotal": 100000,
+            "freeRates": 100000
+        }
+    ]
+}

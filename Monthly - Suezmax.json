@@ -1,0 +1,1218 @@
+{
+    "pool": "Suezmax",
+    "segment": "VLCC",
+    "date": "2026-08-03T08:07:18.48",
+    "reportName": "Suezmax 2026 Jun (7782) 10-Jul-2026",
+    "summary": {
+        "headers": [
+            {
+                "label": "Year to Date",
+                "averagePoints": 99.9732544632107,
+                "averageEarnings": 91243.2426536484,
+                "oneHundredPointsEarnings": 91267.6526772719,
+                "totalOffhire": 12.2972222222222,
+                "percentOffhire": 0.0141069252033427,
+                "averageFleet": 4.81610650705956,
+                "adminOnHireDay": 1922.29257847283,
+                "bunkerOnHireDay": 187.824642566594,
+                "averageVesselDistribution": -56088.9628221504,
+                "oneHundredPointsDistribution": -56103.9681295867,
+                "workingCapitalBFwd": 0
+            },
+            {
+                "label": "Full Year",
+                "averagePoints": 100.198782969287,
+                "averageEarnings": 94149.6422345831,
+                "oneHundredPointsEarnings": 93962.8600713067,
+                "totalOffhire": 12.2972222222222,
+                "percentOffhire": 0.00424669590846629,
+                "averageFleet": 7.93346651445967,
+                "adminOnHireDay": 1151.75217953615,
+                "bunkerOnHireDay": 65.1513947340778,
+                "averageVesselDistribution": -16646.6184492189,
+                "oneHundredPointsDistribution": -16613.5934548441,
+                "workingCapitalBFwd": 0
+            }
+        ],
+        "months": [
+            {
+                "month": "January",
+                "vesselDays": 0,
+                "weightedDaysSpot": 0,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": null,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": null,
+                "spotRateExclRelet": 0,
+                "spotReletContrib": 0,
+                "estimatedSpot": null,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 0,
+                "contribution": 0,
+                "distribution": 0,
+                "adminAndBunker": -26903.31485,
+                "admin": -0,
+                "bunker": -26903.31485,
+                "workingCapital": -26903.31484997788
+            },
+            {
+                "month": "February",
+                "vesselDays": 0,
+                "weightedDaysSpot": 0,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": null,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": null,
+                "spotRateExclRelet": 0,
+                "spotReletContrib": 0,
+                "estimatedSpot": null,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 0,
+                "contribution": 0,
+                "distribution": 0,
+                "adminAndBunker": -26903.31485,
+                "admin": -0,
+                "bunker": -26903.31485,
+                "workingCapital": -53806.62969997788
+            },
+            {
+                "month": "March",
+                "vesselDays": 44.5402777777805,
+                "weightedDaysSpot": 43.9960609722248,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": 44264.1825687931,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": 44264.1825687931,
+                "spotRateExclRelet": 44264.1825687931,
+                "spotReletContrib": 0,
+                "estimatedSpot": null,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 44264.1825687931,
+                "contribution": 1947449.67518231,
+                "distribution": 5508254.5214011,
+                "adminAndBunker": -73828.14485,
+                "admin": -46924.83,
+                "bunker": -26903.31485,
+                "workingCapital": 7328069.42203343
+            },
+            {
+                "month": "April",
+                "vesselDays": 232.933333333331,
+                "weightedDaysSpot": 232.750272499998,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": 65801.2143703181,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": 65801.2143703181,
+                "spotRateExclRelet": 65801.2143703182,
+                "spotReletContrib": 0,
+                "estimatedSpot": null,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 65801.2143703182,
+                "contribution": 15315250.5755223,
+                "distribution": 7586067.6828384,
+                "adminAndBunker": -357306.61485,
+                "admin": -330403.3,
+                "bunker": -26903.31485,
+                "workingCapital": 29872081.0655442
+            },
+            {
+                "month": "May",
+                "vesselDays": 279,
+                "weightedDaysSpot": 278.8109,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": 149933.971649812,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": 149933.971649812,
+                "spotRateExclRelet": 149933.971649812,
+                "spotReletContrib": 0,
+                "estimatedSpot": null,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 149933.971649812,
+                "contribution": 41803225.5762584,
+                "distribution": 0,
+                "adminAndBunker": -803534.2548499999,
+                "admin": -776630.94,
+                "bunker": -26903.31485,
+                "workingCapital": 70871772.3869526
+            },
+            {
+                "month": "June",
+                "vesselDays": 302.944444444447,
+                "weightedDaysSpot": 303.630966111114,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": 63729.2190742437,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": 63729.2190742437,
+                "spotRateExclRelet": 63729.2190742437,
+                "spotReletContrib": 0,
+                "estimatedSpot": 80000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 63729.2190742437,
+                "contribution": 19350164.3570194,
+                "distribution": -61298189.57098,
+                "adminAndBunker": -524997.19485,
+                "admin": -498093.88,
+                "bunker": -26903.31485,
+                "workingCapital": 28398749.978142
+            },
+            {
+                "month": "July",
+                "vesselDays": 340.9999999999999,
+                "weightedDaysSpot": 292.617373611105,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 49.3870263888952,
+                "oneHundredPointsFixedRatesSpot": 98475.5138926495,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": 98475.5138926495,
+                "spotRateExclRelet": 98475.5138926495,
+                "spotReletContrib": 0,
+                "estimatedSpot": 70000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 94363.5172164265,
+                "contribution": 32272738.0874936,
+                "distribution": 0,
+                "adminAndBunker": -656334.58,
+                "admin": -656334.58,
+                "bunker": -0,
+                "workingCapital": -0
+            },
+            {
+                "month": "August",
+                "vesselDays": 341,
+                "weightedDaysSpot": 109.106837847226,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 232.897562152773,
+                "oneHundredPointsFixedRatesSpot": 163552.405141321,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": 163552.405141321,
+                "spotRateExclRelet": 163552.405141321,
+                "spotReletContrib": 0,
+                "estimatedSpot": 70000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 99845.2508154051,
+                "contribution": 34147515.0979721,
+                "distribution": 0,
+                "adminAndBunker": -426175.65,
+                "admin": -426175.65,
+                "bunker": -0,
+                "workingCapital": -0
+            },
+            {
+                "month": "September",
+                "vesselDays": 330.0000000000001,
+                "weightedDaysSpot": 29.0365286111113,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 301.935471388889,
+                "oneHundredPointsFixedRatesSpot": 137856.423205173,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": 137856.423205173,
+                "spotRateExclRelet": 137856.423205173,
+                "spotReletContrib": 0,
+                "estimatedSpot": 70000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 75953.116800952,
+                "contribution": 25138354.9738447,
+                "distribution": 0,
+                "adminAndBunker": -195642.55,
+                "admin": -195642.55,
+                "bunker": -0,
+                "workingCapital": -0
+            },
+            {
+                "month": "October",
+                "vesselDays": 341,
+                "weightedDaysSpot": 0,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 342.0044,
+                "oneHundredPointsFixedRatesSpot": null,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": null,
+                "spotRateExclRelet": 0,
+                "spotReletContrib": 0,
+                "estimatedSpot": 100000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 100000,
+                "contribution": 34200440,
+                "distribution": 0,
+                "adminAndBunker": -131674.96,
+                "admin": -131674.96,
+                "bunker": -0,
+                "workingCapital": -0
+            },
+            {
+                "month": "November",
+                "vesselDays": 330,
+                "weightedDaysSpot": 0,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 330.972,
+                "oneHundredPointsFixedRatesSpot": null,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": null,
+                "spotRateExclRelet": 0,
+                "spotReletContrib": 0,
+                "estimatedSpot": 100000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 100000,
+                "contribution": 33097200,
+                "distribution": 0,
+                "adminAndBunker": -127427.38,
+                "admin": -127427.38,
+                "bunker": -0,
+                "workingCapital": -0
+            },
+            {
+                "month": "December",
+                "vesselDays": 341,
+                "weightedDaysSpot": 0,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 342.0044,
+                "oneHundredPointsFixedRatesSpot": null,
+                "oneHundredPointsFixedRatesPeriod": null,
+                "spotRateInclRelet": null,
+                "spotRateExclRelet": 0,
+                "spotReletContrib": 0,
+                "estimatedSpot": 100000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 100000,
+                "contribution": 34200440,
+                "distribution": 0,
+                "adminAndBunker": -131674.96,
+                "admin": -131674.96,
+                "bunker": -0,
+                "workingCapital": -0
+            }
+        ],
+        "quarters": [
+            {
+                "quarter": "1st Quarter",
+                "vesselDays": 44.5402777777805,
+                "weightedDaysSpot": 43.9960609722248,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": 44264.1825687931,
+                "oneHundredPointsFixedRatesPeriod": 0,
+                "spotRateInclRelet": 44264.1825687931,
+                "spotRateExclRelet": 44264.1825687931,
+                "spotReletContrib": 0,
+                "estimatedSpot": 0,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 44264.1825687931,
+                "contribution": 1947449.67518231,
+                "distribution": 5508254.5214011,
+                "adminAndBunker": -127634.77455,
+                "admin": -46924.83,
+                "bunker": -80709.94455,
+                "workingCapital": 7328069.42203343
+            },
+            {
+                "quarter": "2nd Quarter",
+                "vesselDays": 814.877777777778,
+                "weightedDaysSpot": 815.192138611112,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": 93804.4381034931,
+                "oneHundredPointsFixedRatesPeriod": 0,
+                "spotRateInclRelet": 93804.4381034931,
+                "spotRateExclRelet": 93804.4381034931,
+                "spotReletContrib": 0,
+                "estimatedSpot": 0,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 93804.4381034931,
+                "contribution": 76468640.5088002,
+                "distribution": -53712121.8881416,
+                "adminAndBunker": -1685838.06455,
+                "admin": -1605128.12,
+                "bunker": -80709.94455,
+                "workingCapital": 28398749.978142
+            },
+            {
+                "quarter": "3rd Quarter",
+                "vesselDays": 1012,
+                "weightedDaysSpot": 430.760740069443,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 584.220059930557,
+                "oneHundredPointsFixedRatesSpot": 117613.327426274,
+                "oneHundredPointsFixedRatesPeriod": 0,
+                "spotRateInclRelet": 117613.327426274,
+                "spotRateExclRelet": 117613.327426274,
+                "spotReletContrib": 0,
+                "estimatedSpot": 70000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 90207.2316632102,
+                "contribution": 91558608.1593104,
+                "distribution": 0,
+                "adminAndBunker": -1278152.78,
+                "admin": -1278152.78,
+                "bunker": -0,
+                "workingCapital": -0
+            },
+            {
+                "quarter": "4th Quarter",
+                "vesselDays": 1012,
+                "weightedDaysSpot": 0,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 1014.9808,
+                "oneHundredPointsFixedRatesSpot": 0,
+                "oneHundredPointsFixedRatesPeriod": 0,
+                "spotRateInclRelet": 0,
+                "spotRateExclRelet": 0,
+                "spotReletContrib": 0,
+                "estimatedSpot": 100000,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 100000,
+                "contribution": 101498080,
+                "distribution": 0,
+                "adminAndBunker": -390777.3,
+                "admin": -390777.3,
+                "bunker": -0,
+                "workingCapital": -0
+            }
+        ],
+        "footers": [
+            {
+                "label": "Year to Date",
+                "vesselDays": 859.418055555559,
+                "weightedDaysSpot": 859.188199583336,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 0,
+                "oneHundredPointsFixedRatesSpot": 91267.6526772719,
+                "oneHundredPointsFixedRatesPeriod": 0,
+                "spotRateInclRelet": 91267.6526772719,
+                "spotRateExclRelet": 91267.6526772719,
+                "spotReletContrib": 0,
+                "estimatedSpot": null,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 91267.6526772719,
+                "contribution": 78416090.1839825,
+                "distribution": -48203867.3667405,
+                "adminAndBunker": -1813472.8390999998,
+                "admin": -1652052.9499999997,
+                "bunker": -161419.8891,
+                "workingCapital": 28398749.978142
+            },
+            {
+                "label": "Full Year",
+                "vesselDays": 2883.41805555556,
+                "weightedDaysSpot": 1289.94893965278,
+                "weightedDaysPeriod": 0,
+                "weightedDaysUnifixed": 1599.20085993056,
+                "oneHundredPointsFixedRatesSpot": 100065.429088146,
+                "oneHundredPointsFixedRatesPeriod": 0,
+                "spotRateInclRelet": 100065.429088146,
+                "spotRateExclRelet": 100065.429088146,
+                "spotReletContrib": 0,
+                "estimatedSpot": 89040.3999665947,
+                "tcReletContrib": 0,
+                "participAlloc": 0,
+                "total": 93962.8600713067,
+                "contribution": 271472778.343293,
+                "distribution": -48203867.3667405,
+                "adminAndBunker": -3482402.919099999,
+                "admin": -3320983.0299999993,
+                "bunker": -161419.8891,
+                "workingCapital": 0
+            }
+        ]
+    },
+    "contribution": {
+        "owners": [
+            {
+                "ownerName": "International Seaways",
+                "reportDisplayOrder": 0,
+                "dwt": 1585649,
+                "averageAgeInTIFleet": 13.17849678670564,
+                "onhirePeriod": 763.5486111111153,
+                "offhirePeriod": 12.27638888888888,
+                "contributionAfterParticipantAllocationPeriod": 74383483.19753988,
+                "allocationInclParticipantAllocationPeriod": 66981762.5144011,
+                "allocationInclParticipantAllocationRPD": 87724.2935678048,
+                "vessels": [
+                    {
+                        "name": "Seaways Trinity",
+                        "imo": null,
+                        "dwt": 158734,
+                        "dateBuilt": "2016-01-01T00:00:00",
+                        "averageAgeInTIFleet": 10.4280971937029,
+                        "onhirePeriod": 17.8722222222237,
+                        "offhirePeriod": 2.40277777777778,
+                        "latestPoints": 101.39,
+                        "contributionAfterParticipantAllocationPeriod": 0,
+                        "contributionRPD": 0,
+                        "allocationInclParticipantAllocationPeriod": 1125429.55312542,
+                        "allocationInclParticipantAllocationRPD": 62970.87956560734,
+                        "comment": "",
+                        "yardBuilt": "Hyundai",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 101.39
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 101.39
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Loire",
+                        "imo": null,
+                        "dwt": 157463,
+                        "dateBuilt": "2016-01-01T00:00:00",
+                        "averageAgeInTIFleet": 10.352064795802,
+                        "onhirePeriod": 73.9694444444435,
+                        "offhirePeriod": 1.84722222222222,
+                        "latestPoints": 107.29,
+                        "contributionAfterParticipantAllocationPeriod": 3261944.3246972,
+                        "contributionRPD": 44098.53756772718,
+                        "allocationInclParticipantAllocationPeriod": 7803658.92892372,
+                        "allocationInclParticipantAllocationRPD": 105498.41204748864,
+                        "comment": "",
+                        "yardBuilt": "",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 107.29
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 107.29
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways San Jacincto",
+                        "imo": null,
+                        "dwt": 158658,
+                        "dateBuilt": "2016-01-01T00:00:00",
+                        "averageAgeInTIFleet": 10.424971480721,
+                        "onhirePeriod": 22.2916666666676,
+                        "offhirePeriod": 0.266666666666667,
+                        "latestPoints": 102.46,
+                        "contributionAfterParticipantAllocationPeriod": 0,
+                        "contributionRPD": 0,
+                        "allocationInclParticipantAllocationPeriod": 1418926.60342466,
+                        "allocationInclParticipantAllocationRPD": 63652.78220970171,
+                        "comment": "",
+                        "yardBuilt": "Hyundai",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 102.46
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 102.46
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways Brazos",
+                        "imo": null,
+                        "dwt": 158537,
+                        "dateBuilt": "2012-01-01T00:00:00",
+                        "averageAgeInTIFleet": 14.3109171800137,
+                        "onhirePeriod": 105.875,
+                        "offhirePeriod": 0,
+                        "latestPoints": 99.41,
+                        "contributionAfterParticipantAllocationPeriod": 10029283.4478734,
+                        "contributionRPD": 94727.58864579363,
+                        "allocationInclParticipantAllocationPeriod": 8944218.96286506,
+                        "allocationInclParticipantAllocationRPD": 84479.045694121,
+                        "comment": "",
+                        "yardBuilt": "",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 99.41
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 99.41
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways Frio",
+                        "imo": null,
+                        "dwt": 158782,
+                        "dateBuilt": "2012-01-01T00:00:00",
+                        "averageAgeInTIFleet": 14.32782911248,
+                        "onhirePeriod": 93.5208333333358,
+                        "offhirePeriod": 0,
+                        "latestPoints": 101.61,
+                        "contributionAfterParticipantAllocationPeriod": 15648526.8781839,
+                        "contributionRPD": 167326.64071125136,
+                        "allocationInclParticipantAllocationPeriod": 8603813.71591377,
+                        "allocationInclParticipantAllocationRPD": 91998.89916770998,
+                        "comment": "",
+                        "yardBuilt": "",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 101.61
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 101.61
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways Hatteras",
+                        "imo": null,
+                        "dwt": 158432,
+                        "dateBuilt": "2017-01-01T00:00:00",
+                        "averageAgeInTIFleet": 9.33486767054529,
+                        "onhirePeriod": 85.024999999999,
+                        "offhirePeriod": 1.85416666666666,
+                        "latestPoints": 100.27,
+                        "contributionAfterParticipantAllocationPeriod": 4840399.23482007,
+                        "contributionRPD": 56929.12948921055,
+                        "allocationInclParticipantAllocationPeriod": 7993755.78649072,
+                        "allocationInclParticipantAllocationRPD": 94016.53380171496,
+                        "comment": "",
+                        "yardBuilt": "Hyundai",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 100.27
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 100.27
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways Pecos",
+                        "imo": null,
+                        "dwt": 158464,
+                        "dateBuilt": "2012-01-01T00:00:00",
+                        "averageAgeInTIFleet": 14.3007871321013,
+                        "onhirePeriod": 112.616666666668,
+                        "offhirePeriod": 0.658333333333333,
+                        "latestPoints": 94.73,
+                        "contributionAfterParticipantAllocationPeriod": 16000737.3480153,
+                        "contributionRPD": 142081.4327187963,
+                        "allocationInclParticipantAllocationPeriod": 8776413.74457209,
+                        "allocationInclParticipantAllocationRPD": 77931.74850885292,
+                        "comment": "",
+                        "yardBuilt": "",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 94.73
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 94.73
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways Red",
+                        "imo": null,
+                        "dwt": 159068,
+                        "dateBuilt": "2012-01-01T00:00:00",
+                        "averageAgeInTIFleet": 14.332340862423,
+                        "onhirePeriod": 90.2249999999985,
+                        "offhirePeriod": 0,
+                        "latestPoints": 94.22,
+                        "contributionAfterParticipantAllocationPeriod": 9791490.49995,
+                        "contributionRPD": 108523.03131005997,
+                        "allocationInclParticipantAllocationPeriod": 7815488.61300914,
+                        "allocationInclParticipantAllocationRPD": 86622.20684964555,
+                        "comment": "",
+                        "yardBuilt": "Hyundai",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 94.22
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 94.22
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways Sabine",
+                        "imo": null,
+                        "dwt": 158493,
+                        "dateBuilt": "2012-01-01T00:00:00",
+                        "averageAgeInTIFleet": 14.3360426648414,
+                        "onhirePeriod": 82.2736111111135,
+                        "offhirePeriod": 5.24722222222222,
+                        "latestPoints": 96.32,
+                        "contributionAfterParticipantAllocationPeriod": 6928839.185,
+                        "contributionRPD": 84217.03011968626,
+                        "allocationInclParticipantAllocationPeriod": 7512607.19934571,
+                        "allocationInclParticipantAllocationRPD": 91312.4767211161,
+                        "comment": "",
+                        "yardBuilt": "",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 96.32
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 96.32
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seaways San Saba",
+                        "imo": null,
+                        "dwt": 159018,
+                        "dateBuilt": "2012-01-01T00:00:00",
+                        "averageAgeInTIFleet": 14.3465035363906,
+                        "onhirePeriod": 79.8791666666657,
+                        "offhirePeriod": 0,
+                        "latestPoints": 91.64,
+                        "contributionAfterParticipantAllocationPeriod": 7882262.279,
+                        "contributionRPD": 98677.3223598155,
+                        "allocationInclParticipantAllocationPeriod": 6987449.40673081,
+                        "allocationInclParticipantAllocationRPD": 87475.24164704057,
+                        "comment": "",
+                        "yardBuilt": "",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 91.64
+                            },
+                            {
+                                "startDate": "2026-01-01T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 91.64
+                            }
+                        ]
+                    }
+                ],
+                "Total Contribution - Dwt": 1585649,
+                "Total Contribution - AverageAgeInTIFleet": 13.17849678670564,
+                "Total Contribution - OnhirePeriod": 763.5486111111153,
+                "Total Contribution - OffhirePeriod": 12.27638888888888,
+                "Total Contribution - ContributionAfterParticipantAllocationPeriod": 74383483.19753988,
+                "Total Contribution - ContributionRPD": 97418.13699234827,
+                "Total Contribution - AllocationInclParticipantAllocationPeriod": 66981762.5144011,
+                "Total Contribution - AllocationInclParticipantAllocationRPD": 87724.2935678048
+            },
+            {
+                "ownerName": "CIDO",
+                "reportDisplayOrder": 0,
+                "dwt": 157129,
+                "averageAgeInTIFleet": 0.161683397977034,
+                "onhirePeriod": 95.8694444444433,
+                "offhirePeriod": 0.0208333333333333,
+                "contributionAfterParticipantAllocationPeriod": 4051449.98644256,
+                "allocationInclParticipantAllocationPeriod": 9782274.71958144,
+                "allocationInclParticipantAllocationRPD": 102037.46121894244,
+                "vessels": [
+                    {
+                        "name": "Morning Star",
+                        "imo": null,
+                        "dwt": 157129,
+                        "dateBuilt": "2026-03-01T00:00:00",
+                        "averageAgeInTIFleet": 0.161683397977034,
+                        "onhirePeriod": 95.8694444444433,
+                        "offhirePeriod": 0.0208333333333333,
+                        "latestPoints": 113.9,
+                        "contributionAfterParticipantAllocationPeriod": 4051449.98644256,
+                        "contributionRPD": 42260.07577200878,
+                        "allocationInclParticipantAllocationPeriod": 9782274.71958144,
+                        "allocationInclParticipantAllocationRPD": 102037.46121894244,
+                        "comment": "",
+                        "yardBuilt": "",
+                        "engineMaker": "",
+                        "engineType": "",
+                        "poolPoints": [
+                            {
+                                "startDate": "2026-07-01T00:00:00",
+                                "endDate": "2027-01-01T00:00:00",
+                                "poolPoints": 113.9
+                            },
+                            {
+                                "startDate": "2026-03-27T00:00:00",
+                                "endDate": "2026-07-01T00:00:00",
+                                "poolPoints": 113.9
+                            }
+                        ]
+                    }
+                ],
+                "Total Contribution - Dwt": 157129,
+                "Total Contribution - AverageAgeInTIFleet": 0.161683397977034,
+                "Total Contribution - OnhirePeriod": 95.8694444444433,
+                "Total Contribution - OffhirePeriod": 0.0208333333333333,
+                "Total Contribution - ContributionAfterParticipantAllocationPeriod": 4051449.98644256,
+                "Total Contribution - ContributionRPD": 42260.07577200878,
+                "Total Contribution - AllocationInclParticipantAllocationPeriod": 9782274.71958144,
+                "Total Contribution - AllocationInclParticipantAllocationRPD": 102037.46121894244
+            }
+        ],
+        "Adjustments Total - ContributionAfterParticipantAllocationPeriod": -18843,
+        "Adjustments Total - AllocationInclParticipantAllocationRP": 0,
+        "Total Contribution - Dwt": 1742778,
+        "Total Contribution - AverageAgeInTIFleet": 11.726450649267086,
+        "Total Contribution - OnhirePeriod": 859.4180555555586,
+        "Total Contribution - OffhirePeriod": 12.297222222222214,
+        "Total Contribution - ContributionAfterParticipantAllocationPeriod": 78416090.18398245,
+        "Total Contribution - AllocationInclParticipantAllocationPeriod": 76764037.23398253,
+        "Total Contribution - AllocationInclParticipantAllocationRPD": 89320.9500751756,
+        "Administration Expenses - ContributionAfterParticipantAllocationPeriod": -1652052.95,
+        "Total - ContributionAfterParticipantAllocationPeriod": 76764037.23398244
+    },
+    "offhire": {
+        "owners": [
+            {
+                "ownerName": "International Seaways",
+                "vessels": [
+                    {
+                        "name": "Seaways Trinity",
+                        "imo": null,
+                        "start": "2026-06-12T02:10:00",
+                        "end": "2026-06-14T11:50:00",
+                        "description": "Return to DD berth after bunkering for repairs",
+                        "days": 2,
+                        "hours": 9,
+                        "minutes": 40,
+                        "bunkers": [
+                            {
+                                "type": "LSGO",
+                                "mt": 17.7,
+                                "price": 598,
+                                "sum": 10584.6
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 10584.6
+                    },
+                    {
+                        "name": "Loire",
+                        "imo": null,
+                        "start": "2026-04-20T01:30:00",
+                        "end": "2026-04-20T12:30:00",
+                        "description": "Vsl was proceeding at a speed of 10 knots for 11.0 hours instead of ordered 13.0 knots to carry out the renewal of Main Cooling\r\nSW pipeline.",
+                        "days": 0,
+                        "hours": 2,
+                        "minutes": 32,
+                        "bunkers": [],
+                        "lumpsum": 0,
+                        "total": 0
+                    },
+                    {
+                        "name": "Loire",
+                        "imo": null,
+                        "start": "2026-04-21T03:30:00",
+                        "end": "2026-04-21T06:30:00",
+                        "description": "Vsl was proceeding at a speed of 9.67 knots for 3.0 hours instead of ordered 13.0 knots to carry out the repair of renewed pipeline\r\nof Main Cooling SW line.",
+                        "days": 0,
+                        "hours": 0,
+                        "minutes": 46,
+                        "bunkers": [],
+                        "lumpsum": 0,
+                        "total": 0
+                    },
+                    {
+                        "name": "Loire",
+                        "imo": null,
+                        "start": "2026-04-30T08:00:00",
+                        "end": "2026-04-30T13:00:00",
+                        "description": "Vsl was proceeding at a average speed of 6.6 knots for 5.0 hours instead of expected speed of 10.0 knts in the prevailing weather\r\nconditions to carry out the repair of Main Cooling SW pipeline.",
+                        "days": 0,
+                        "hours": 1,
+                        "minutes": 42,
+                        "bunkers": [],
+                        "lumpsum": 0,
+                        "total": 0
+                    },
+                    {
+                        "name": "Loire",
+                        "imo": null,
+                        "start": "2026-06-14T12:12:00",
+                        "end": "2026-06-15T23:42:00",
+                        "description": "Deviation to Scheveningen for repairs to M/E",
+                        "days": 1,
+                        "hours": 7,
+                        "minutes": 50,
+                        "bunkers": [
+                            {
+                                "type": "LSGO",
+                                "mt": 7.8,
+                                "price": 733.156,
+                                "sum": 5718.6168
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 5718.6168
+                    },
+                    {
+                        "name": "Loire",
+                        "imo": null,
+                        "start": "2026-06-23T11:00:00",
+                        "end": "2026-06-23T18:30:00",
+                        "description": "Vsl was stopped and drifting to carryout the renewal of  M/E #5 unit Exhaust Valve",
+                        "days": 0,
+                        "hours": 7,
+                        "minutes": 30,
+                        "bunkers": [
+                            {
+                                "type": "HSFO",
+                                "mt": 1.4,
+                                "price": 1150,
+                                "sum": 1610
+                            },
+                            {
+                                "type": "LSGO",
+                                "mt": 0.8,
+                                "price": 733.156,
+                                "sum": 586.5248
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 2196.5248
+                    },
+                    {
+                        "name": "Seaways San Jacincto",
+                        "imo": null,
+                        "start": "2026-06-18T14:00:00",
+                        "end": "2026-06-20T16:00:00",
+                        "description": "Inerting cargo tanks after delivery",
+                        "days": 0,
+                        "hours": 0,
+                        "minutes": 0,
+                        "bunkers": [
+                            {
+                                "type": "LSFO",
+                                "mt": 48.5,
+                                "price": 756,
+                                "sum": 36666
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 36666
+                    },
+                    {
+                        "name": "Seaways San Jacincto",
+                        "imo": null,
+                        "start": "2026-06-24T09:30:00",
+                        "end": "2026-06-24T15:54:00",
+                        "description": "Stop at sea due ME repair",
+                        "days": 0,
+                        "hours": 6,
+                        "minutes": 24,
+                        "bunkers": [
+                            {
+                                "type": "LSFO",
+                                "mt": 0.8,
+                                "price": 756,
+                                "sum": 604.8000000000001
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 604.8000000000001
+                    },
+                    {
+                        "name": "Seaways Hatteras",
+                        "imo": null,
+                        "start": "2026-04-10T04:54:00",
+                        "end": "2026-04-11T17:24:00",
+                        "description": "Vessel waiting for Lube Oil delivery and repair of Main Engine compressor",
+                        "days": 1,
+                        "hours": 12,
+                        "minutes": 30,
+                        "bunkers": [
+                            {
+                                "type": "LSFO",
+                                "mt": 7.6,
+                                "price": 422,
+                                "sum": 3207.2
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 3207.2
+                    },
+                    {
+                        "name": "Seaways Hatteras",
+                        "imo": null,
+                        "start": "2026-06-27T09:00:00",
+                        "end": "2026-06-27T17:00:00",
+                        "description": "M/E bearing alarm fault",
+                        "days": 0,
+                        "hours": 8,
+                        "minutes": 0,
+                        "bunkers": [
+                            {
+                                "type": "LSFO",
+                                "mt": 2,
+                                "price": 809,
+                                "sum": 1618
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 1618
+                    },
+                    {
+                        "name": "Seaways Pecos",
+                        "imo": null,
+                        "start": "2026-04-23T19:30:00",
+                        "end": "2026-04-25T20:48:00",
+                        "description": "Vessel deviated to Bolivar Roads for de-slop of contaminated ballast due to hydraulic leak in ballast tank",
+                        "days": 0,
+                        "hours": 15,
+                        "minutes": 48,
+                        "bunkers": [
+                            {
+                                "type": "LSGO",
+                                "mt": 4,
+                                "price": 1025,
+                                "sum": 4100
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 4100
+                    },
+                    {
+                        "name": "Seaways Sabine",
+                        "imo": null,
+                        "start": "2026-06-18T04:20:00",
+                        "end": "2026-06-23T14:40:00",
+                        "description": "Deviation to Piraeus for repairs to mooring winch bearing",
+                        "days": 5,
+                        "hours": 5,
+                        "minutes": 56,
+                        "bunkers": [
+                            {
+                                "type": "LSGO",
+                                "mt": 35.1,
+                                "price": 1520,
+                                "sum": 53352
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 53352
+                    },
+                    {
+                        "name": "Seaways Sabine",
+                        "imo": null,
+                        "start": "2026-07-01T03:24:00",
+                        "end": "2026-07-02T04:30:00",
+                        "description": "Deviation to Algeciras for VDR repai\r\nBunkers only",
+                        "days": 0,
+                        "hours": 0,
+                        "minutes": 0,
+                        "bunkers": [
+                            {
+                                "type": "LSFO",
+                                "mt": 9.5,
+                                "price": 760,
+                                "sum": 7220
+                            },
+                            {
+                                "type": "LSGO",
+                                "mt": 15.4,
+                                "price": 1300,
+                                "sum": 20020
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 27240
+                    }
+                ],
+                "days": 12,
+                "hours": 6,
+                "minutes": 38,
+                "fuel": 1.4,
+                "fuelPrice": 1150,
+                "fuelSum": 1610,
+                "lsfo": 68.4,
+                "lsfoPrice": 720.9941520467836,
+                "lsfoSum": 49316,
+                "lsgo": 80.80000000000001,
+                "lsgoPrice": 1167.8433366336633,
+                "lsgoSum": 94361.74160000001,
+                "lumpsum": 0,
+                "total": 145287.7416
+            },
+            {
+                "ownerName": "CIDO",
+                "vessels": [
+                    {
+                        "name": "Morning Star",
+                        "imo": null,
+                        "start": "2026-03-28T05:54:00",
+                        "end": "2026-03-28T06:24:00",
+                        "description": "Owner Matters At Ulsan",
+                        "days": 0,
+                        "hours": 0,
+                        "minutes": 30,
+                        "bunkers": [
+                            {
+                                "type": "LSFO",
+                                "mt": 0.1,
+                                "price": 893.9,
+                                "sum": 89.39
+                            },
+                            {
+                                "type": "LSGO",
+                                "mt": 0.15,
+                                "price": 602.05,
+                                "sum": 90.30749999999999
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 179.6975
+                    },
+                    {
+                        "name": "Morning Star",
+                        "imo": null,
+                        "start": "2026-03-31T01:00:00",
+                        "end": "2026-04-01T13:00:00",
+                        "description": "Inerting Of Cargo Tanks After Delivery.",
+                        "days": 0,
+                        "hours": 0,
+                        "minutes": 0,
+                        "bunkers": [
+                            {
+                                "type": "HSFO",
+                                "mt": 1.4,
+                                "price": 680.35,
+                                "sum": 952.49
+                            },
+                            {
+                                "type": "LSFO",
+                                "mt": 5.5,
+                                "price": 893.9,
+                                "sum": 4916.45
+                            },
+                            {
+                                "type": "LSGO",
+                                "mt": 44,
+                                "price": 795.445681818182,
+                                "sum": 34999.61000000001
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 40868.55000000001
+                    },
+                    {
+                        "name": "Morning Star",
+                        "imo": null,
+                        "start": "2026-04-24T14:30:00",
+                        "end": "2026-04-24T18:00:00",
+                        "description": "Deviation To Cape Town For Owners matters",
+                        "days": 0,
+                        "hours": 0,
+                        "minutes": 0,
+                        "bunkers": [
+                            {
+                                "type": "HSFO",
+                                "mt": 2.1,
+                                "price": 1026,
+                                "sum": 2154.6
+                            },
+                            {
+                                "type": "LSGO",
+                                "mt": 0.1,
+                                "price": 1693,
+                                "sum": 169.3
+                            }
+                        ],
+                        "lumpsum": 0,
+                        "total": 2323.9
+                    }
+                ],
+                "days": 0,
+                "hours": 0,
+                "minutes": 30,
+                "fuel": 3.5,
+                "fuelPrice": 887.74,
+                "fuelSum": 3107.09,
+                "lsfo": 5.6,
+                "lsfoPrice": 893.9000000000001,
+                "lsfoSum": 5005.84,
+                "lsgo": 44.25,
+                "lsgoPrice": 796.8184745762715,
+                "lsgoSum": 35259.21750000001,
+                "lumpsum": 0,
+                "total": 43372.147500000014
+            }
+        ],
+        "Total Offhire - Days": 12,
+        "Total Offhire - Hours": 7,
+        "Total Offhire - Minutes": 8,
+        "Total Offhire - HSFO": 4.9,
+        "Total Offhire - HSFOPrice": 2037.74,
+        "Total Offhire - HSFOSum": 4717.09,
+        "Total Offhire - LSFO": 74,
+        "Total Offhire - LSFOPrice": 1614.8941520467838,
+        "Total Offhire - LSFOSum": 54321.84,
+        "Total Offhire - LSGO": 125.05000000000001,
+        "Total Offhire - LSGOPrice": 1964.6618112099347,
+        "Total Offhire - LSGOSum": 129620.95910000002,
+        "Total Offhire - Lumpsum": 0,
+        "Total Offhire - Total": 188659.88910000003
+    }
+}
