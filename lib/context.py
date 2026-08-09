@@ -1,29 +1,34 @@
 """Semantic context builder — deterministic, no LLM.
 
-For each user table, capture: DDL, 3 sample rows, per-column stats (nulls, distinct, min/max for numeric).
-Stored one row per table in _meta_semantic_context.
+For each user table, capture: DDL, 3 sample rows, per-column stats.
+Persisted to local disk as one JSON file per table under ./context_store/.
 """
 
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
+from pathlib import Path
 
 from . import db
 
 
-META_TABLE = "_meta_semantic_context"
+CONTEXT_DIR = Path(__file__).resolve().parent.parent / "context_store"
 
 
-def ensure_meta_table():
-    ddl = f"""
-    IF OBJECT_ID('dbo.[{META_TABLE}]', 'U') IS NULL
-    CREATE TABLE dbo.[{META_TABLE}] (
-        table_name NVARCHAR(400) PRIMARY KEY,
-        context NVARCHAR(MAX) NOT NULL,
-        updated_at DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
-    );
-    """
-    db.exec_sql(ddl)
+def context_dir() -> Path:
+    CONTEXT_DIR.mkdir(parents=True, exist_ok=True)
+    return CONTEXT_DIR
+
+
+def _path_for(table_name: str) -> Path:
+    safe = table_name.replace("/", "_").replace("\\", "_")
+    return context_dir() / f"{safe}.json"
+
+
+def ensure_meta_table() -> None:
+    """No-op kept for API compatibility. Context now lives on disk."""
+    context_dir()
 
 
 def _table_columns(table_name: str) -> list[dict]:
@@ -90,23 +95,36 @@ def build_context(table_name: str) -> str:
     return "\n".join(lines)
 
 
-def upsert_context(table_name: str) -> None:
+def upsert_context(table_name: str) -> Path:
     ctx = build_context(table_name)
-    db.exec_sql(
-        f"""
-        MERGE dbo.[{META_TABLE}] AS tgt
-        USING (SELECT ? AS table_name, ? AS context) AS src
-        ON tgt.table_name = src.table_name
-        WHEN MATCHED THEN UPDATE SET context = src.context, updated_at = SYSUTCDATETIME()
-        WHEN NOT MATCHED THEN INSERT (table_name, context) VALUES (src.table_name, src.context);
-        """,
-        (table_name, ctx),
-    )
+    path = _path_for(table_name)
+    payload = {
+        "table_name": table_name,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "context": ctx,
+    }
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def list_context_files() -> list[Path]:
+    return sorted(context_dir().glob("*.json"))
 
 
 def load_all_contexts() -> str:
-    rows = db.exec_sql(
-        f"SELECT table_name, context FROM dbo.[{META_TABLE}] ORDER BY table_name",
-        fetch=True,
-    ) or []
-    return "\n\n---\n\n".join(r["context"] for r in rows)
+    parts: list[str] = []
+    for p in list_context_files():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            parts.append(data["context"])
+        except Exception:
+            continue
+    return "\n\n---\n\n".join(parts)
+
+
+def clear_all_contexts() -> int:
+    removed = 0
+    for p in list_context_files():
+        p.unlink()
+        removed += 1
+    return removed

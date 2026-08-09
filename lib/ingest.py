@@ -153,12 +153,11 @@ def create_and_load(table: Table) -> tuple[str, int]:
         c.commit()
 
         cols = list(schema.keys())
-        placeholders = ",".join(["?"] * len(cols))
+        placeholders = ",".join(["%s"] * len(cols))
         col_list = ",".join(f"[{c_}]" for c_ in cols)
         insert = f"INSERT INTO dbo.[{table.name}] ({col_list}) VALUES ({placeholders})"
         payload = [tuple(_coerce(r.get(c_), schema[c_]) for c_ in cols) for r in table.rows]
         if payload:
-            cur.fast_executemany = True
             cur.executemany(insert, payload)
         c.commit()
     return table.name, len(table.rows)
