@@ -208,6 +208,21 @@ def load_menu() -> dict | None:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def known_identifiers() -> tuple[set[str], set[str]]:
+    """Return (tables, columns) — lowercased names actually present in the catalog."""
+    tables: set[str] = set()
+    columns: set[str] = set()
+    for p in list_context_files():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        tables.add(data["table_name"].lower())
+        for c in data.get("columns", []):
+            columns.add(c["column_name"].lower())
+    return tables, columns
+
+
 def clear_all_contexts() -> int:
     removed = 0
     for p in context_dir().glob("*.json"):
