@@ -1,6 +1,14 @@
+import logging
+import queue
+import threading
+import time
+from datetime import datetime
+
 import streamlit as st
 
 from lib import context, ingest
+
+log = logging.getLogger("ingest.page")
 
 st.set_page_config(page_title="Ingestion", layout="wide")
 st.title("Page 1 — Ingestion")
@@ -11,24 +19,115 @@ files = st.file_uploader("JSON files", type=["json"], accept_multiple_files=True
 
 st.caption(f"Semantic context is persisted to: `{context.context_dir()}` (one JSON file per table).")
 
-if files and st.button("Ingest"):
-    context.ensure_meta_table()
-    all_results = []
-    for f in files:
-        with st.status(f"Ingesting {f.name}...", expanded=True) as status:
+
+def _stamp(msg: str) -> str:
+    return f"[{datetime.now().strftime('%H:%M:%S')}] {msg}"
+
+
+def _start_ingest(payloads: list[tuple[str, bytes]]) -> None:
+    cancel_evt = threading.Event()
+    log_q: queue.Queue[str] = queue.Queue()
+    results: list[tuple[str, int]] = []
+
+    def emit(msg: str, level: int = logging.INFO) -> None:
+        log.log(level, msg)
+        log_q.put(_stamp(msg))
+
+    def worker():
+        context.ensure_meta_table()
+        emit(f"starting: {len(payloads)} file(s)")
+        for name, data in payloads:
+            if cancel_evt.is_set():
+                emit("ABORTED before " + name, logging.WARNING)
+                break
+            emit(f"── {name} ──")
             try:
-                results = ingest.ingest_file(f.name, f.getvalue())
-                for tname, n in results:
-                    st.write(f"- `dbo.[{tname}]`: {n} rows")
-                    path = context.upsert_context(tname)
-                    st.write(f"  ↳ context → `{path.name}`")
-                all_results.extend(results)
-                status.update(label=f"{f.name}: {len(results)} table(s) loaded", state="complete")
+                file_results = ingest.ingest_file(
+                    name,
+                    data,
+                    log=lambda m, _n=name: emit(f"  {m}"),
+                    cancel=cancel_evt.is_set,
+                )
+                for tname, n in file_results:
+                    if cancel_evt.is_set():
+                        emit(f"ABORTED before context {tname}", logging.WARNING)
+                        break
+                    emit(f"  context: dbo.[{tname}]")
+                    path = context.upsert_context(
+                        tname,
+                        log=lambda m: emit(f"    {m}"),
+                    )
+                    emit(f"  ↳ {path.name}")
+                    results.append((tname, n))
+            except ingest.Aborted:
+                emit(f"ABORTED during {name}", logging.WARNING)
+                break
             except Exception as e:
-                status.update(label=f"{f.name}: FAILED", state="error")
-                st.exception(e)
-    if all_results:
-        st.success(f"Done. {len(all_results)} table(s) total; semantic context files written.")
+                emit(f"ERROR in {name}: {e!r}", logging.ERROR)
+        try:
+            menu_path = context.write_menu()
+            menu = context.load_menu() or {"tables": []}
+            emit(f"menu → {menu_path.name} ({len(menu['tables'])} table(s))")
+        except Exception as e:
+            emit(f"menu write FAILED: {e!r}", logging.ERROR)
+        log_q.put("__DONE__")
+
+    t = threading.Thread(target=worker, daemon=True)
+    t.start()
+    st.session_state.ingest_state = {
+        "thread": t,
+        "cancel": cancel_evt,
+        "queue": log_q,
+        "logs": [],
+        "results": results,
+        "done": False,
+        "aborted": False,
+    }
+
+
+state = st.session_state.get("ingest_state")
+running = bool(state and not state["done"])
+
+col_a, col_b = st.columns([1, 1])
+with col_a:
+    ingest_clicked = st.button("Ingest", disabled=running or not files)
+with col_b:
+    if running:
+        if st.button("Abort", type="primary"):
+            state["cancel"].set()
+            state["aborted"] = True
+            st.rerun()
+
+if ingest_clicked and files:
+    payloads = [(f.name, f.getvalue()) for f in files]
+    _start_ingest(payloads)
+    st.rerun()
+
+if state:
+    # Drain queue into persistent log list.
+    while True:
+        try:
+            item = state["queue"].get_nowait()
+        except queue.Empty:
+            break
+        if item == "__DONE__":
+            state["done"] = True
+        else:
+            state["logs"].append(item)
+
+    with st.container(border=True):
+        header = "Ingesting..." if not state["done"] else ("Aborted" if state["aborted"] else "Done")
+        st.markdown(f"**{header}**  —  {len(state['results'])} table(s) loaded")
+        st.code("\n".join(state["logs"]) or "(waiting for first log line...)", language="log")
+
+    if state["done"]:
+        if state["aborted"]:
+            st.warning("Ingestion aborted. Tables already committed remain in the DB.")
+        else:
+            st.success(f"Done. {len(state['results'])} table(s) total; semantic context files written.")
+    else:
+        time.sleep(0.4)
+        st.rerun()
 
 st.divider()
 st.subheader("Context store")

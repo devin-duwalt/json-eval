@@ -1,4 +1,14 @@
+import logging
+import os
+
 import streamlit as st
+
+logging.basicConfig(
+    level=os.environ.get("LOG_LEVEL", "INFO").upper(),
+    format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
+    datefmt="%H:%M:%S",
+    force=True,
+)
 
 st.set_page_config(page_title="JSON Evaluator", layout="wide")
 

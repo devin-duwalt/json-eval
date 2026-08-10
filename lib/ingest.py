@@ -12,11 +12,16 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any
+from typing import Any, Callable
 
 from . import db
+
+
+class Aborted(Exception):
+    """Raised when a cancel signal is observed between cancellable steps."""
 
 
 ISO_DT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}")
@@ -140,14 +145,17 @@ def _coerce(v: Any, sql_type: str) -> Any:
     return v
 
 
-def create_and_load(table: Table) -> tuple[str, int]:
+def create_and_load(table: Table, log: Callable[[str], None] | None = None) -> tuple[str, int]:
+    log = log or (lambda _msg: None)
     schema = infer_schema(table.rows)
     cols_ddl = ",\n    ".join(f"[{c}] {t} NULL" for c, t in schema.items())
     drop = f"IF OBJECT_ID('dbo.[{table.name}]', 'U') IS NOT NULL DROP TABLE dbo.[{table.name}];"
     create = f"CREATE TABLE dbo.[{table.name}] (\n    {cols_ddl}\n);"
 
+    log(f"schema inferred: {len(schema)} column(s)")
     with db.conn() as c:
         cur = c.cursor()
+        log(f"DROP+CREATE dbo.[{table.name}]")
         cur.execute(drop)
         cur.execute(create)
         c.commit()
@@ -158,17 +166,39 @@ def create_and_load(table: Table) -> tuple[str, int]:
         insert = f"INSERT INTO dbo.[{table.name}] ({col_list}) VALUES ({placeholders})"
         payload = [tuple(_coerce(r.get(c_), schema[c_]) for c_ in cols) for r in table.rows]
         if payload:
+            t0 = time.perf_counter()
+            log(f"INSERT {len(payload)} row(s)...")
             cur.executemany(insert, payload)
+            log(f"insert done in {time.perf_counter() - t0:.2f}s")
         c.commit()
     return table.name, len(table.rows)
 
 
 # ---------- driver ----------
 
-def ingest_file(filename: str, raw_bytes: bytes) -> list[tuple[str, int]]:
+def ingest_file(
+    filename: str,
+    raw_bytes: bytes,
+    log: Callable[[str], None] | None = None,
+    cancel: Callable[[], bool] | None = None,
+) -> list[tuple[str, int]]:
+    log = log or (lambda _msg: None)
+    cancel = cancel or (lambda: False)
+
+    def _check():
+        if cancel():
+            raise Aborted()
+
+    log(f"decoding {len(raw_bytes)} byte(s)")
     data = json.loads(raw_bytes.decode("utf-8-sig"))
+    _check()
+    log("walking JSON tree for tabular arrays")
     tables = extract_tables(data, file_slug(filename))
+    log(f"discovered {len(tables)} table(s): {', '.join(t.name for t in tables) or '(none)'}")
     results = []
     for t in tables:
-        results.append(create_and_load(t))
+        _check()
+        log(f"→ dbo.[{t.name}] ({len(t.rows)} row(s))")
+        results.append(create_and_load(t, log=log))
+        log(f"✓ dbo.[{t.name}] loaded")
     return results
