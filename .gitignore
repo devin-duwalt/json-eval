@@ -7,3 +7,4 @@ __pycache__/
 context_store/
 _smoke_*.py
 .streamlit/secrets.toml
+.env
