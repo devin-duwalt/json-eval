@@ -1,4 +1,4 @@
 streamlit==1.40.2
-pymssql==2.3.2
+pymssql>=2.3.7
 openai==1.57.0
 python-dotenv==1.0.1
