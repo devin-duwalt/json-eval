@@ -9,7 +9,7 @@ import os
 from dotenv import load_dotenv
 from openai import AzureOpenAI
 
-from . import blurbs, mongo
+from . import blurbs, embed, mongo
 
 load_dotenv()
 
@@ -125,7 +125,18 @@ def ask_and_run(user_query: str) -> dict:
     out.update(rw)
 
     try:
-        docs = mongo.search(rw["terms"], files=rw["files"] or None, limit=_MAX_ROWS)
+        query_vec = embed.embed(f"{user_query}\n{rw['terms']}")
+    except Exception as e:
+        out["exec_error"] = f"embedding: {e}"
+        query_vec = None
+
+    try:
+        docs = mongo.search(
+            rw["terms"],
+            query_embedding=query_vec,
+            files=rw["files"] or None,
+            limit=_MAX_ROWS,
+        )
     except Exception as e:
         out["exec_error"] = str(e)
         out["answer"] = f"**Search failed:** {e}"

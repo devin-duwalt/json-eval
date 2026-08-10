@@ -40,16 +40,17 @@ def _start_ingest(payloads: list[tuple[str, bytes]]) -> None:
         for name, data in payloads:
             emit(f"── {name} ──")
             try:
-                n = mongo.ingest_file(name, data)
-                emit(f"  inserted {n} document(s)")
+                n = mongo.ingest_file(name, data, log=emit)
                 results.append((name, n))
             except Exception as e:
                 emit(f"ERROR in {name}: {e!r}", logging.ERROR)
         try:
-            emit("ensuring Atlas Search index...")
+            emit("ensuring Atlas Search text index...")
             emit(f"  {mongo.ensure_search_index()}")
+            emit("ensuring Atlas Search vector index...")
+            emit(f"  {mongo.ensure_vector_index()}")
         except Exception as e:
-            emit(f"search index FAILED: {e!r}", logging.ERROR)
+            emit(f"index setup FAILED: {e!r}", logging.ERROR)
         try:
             emit("generating per-file semantic blurbs...")
             blurbs.regenerate_all(log=lambda m: emit(f"  {m}"))
