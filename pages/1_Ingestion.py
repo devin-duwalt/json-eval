@@ -13,7 +13,7 @@ log = logging.getLogger("ingest.page")
 st.set_page_config(page_title="Ingestion", layout="wide")
 st.title("Page 1 — Ingestion")
 
-st.write("Upload one or more JSON files. Each file's tabular arrays become MSSQL tables. Re-uploading a file **drops and recreates** its tables.")
+st.write("Upload one or more JSON files. Each file's tabular arrays become DuckDB tables. Re-uploading a file **drops and recreates** its tables.")
 
 files = st.file_uploader("JSON files", type=["json"], accept_multiple_files=True)
 
@@ -52,7 +52,7 @@ def _start_ingest(payloads: list[tuple[str, bytes]]) -> None:
                     if cancel_evt.is_set():
                         emit(f"ABORTED before context {tname}", logging.WARNING)
                         break
-                    emit(f"  context: dbo.[{tname}]")
+                    emit(f'  context: "{tname}"')
                     path = context.upsert_context(
                         tname,
                         log=lambda m: emit(f"    {m}"),

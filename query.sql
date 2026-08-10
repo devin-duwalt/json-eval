@@ -1,9 +1,12 @@
-USE [TI-DB];
-GO
-
 SELECT
-    TABLE_SCHEMA,
-    TABLE_NAME
-FROM INFORMATION_SCHEMA.TABLES
-WHERE TABLE_TYPE = 'BASE TABLE'
-ORDER BY TABLE_SCHEMA, TABLE_NAME;
+  "name",
+  "ownerName",
+  "contributionAfterParticipantAllocationPeriod"
+FROM
+  "monthly_vl_scrub__contribution_owners_vessels"
+WHERE
+  "pool" = 'VL Scrub'
+  AND "segment" = 'VLCC'
+ORDER BY
+  "contributionAfterParticipantAllocationPeriod" DESC
+LIMIT 1

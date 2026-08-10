@@ -17,9 +17,9 @@ st.write(
     """
 Two pages in the sidebar:
 
-**1. Ingestion** — upload JSON files. Each file is parsed and its tabular arrays are loaded into MSSQL as real tables.
+**1. Ingestion** — upload JSON files. Each file is parsed and its tabular arrays are loaded into a local DuckDB file as real tables.
 
-**2. Assistant** — ask analyst questions in natural language. The assistant reads the schema catalog and generates T-SQL for you to run yourself.
+**2. Assistant** — ask analyst questions in natural language. The assistant reads the schema catalog and generates DuckDB SQL for you to run yourself.
 """
 )
 

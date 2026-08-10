@@ -1,4 +1,4 @@
-"""JSON -> MSSQL tables.
+"""JSON -> DuckDB tables.
 
 Rules:
 - Walk the JSON. Every array of objects becomes one table.
@@ -30,13 +30,16 @@ ISO_DT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}")
 # ---------- naming ----------
 
 def slugify(s: str) -> str:
-    s = re.sub(r"[^0-9A-Za-z]+", "_", s).strip("_").lower()
+    # Preserve original casing so business tokens (RPD, Period, After...) survive for the LLM.
+    # DuckDB identifiers are case-insensitive by default, so downstream lookups still match.
+    s = re.sub(r"[^0-9A-Za-z]+", "_", s).strip("_")
     return re.sub(r"_+", "_", s) or "col"
 
 
 def file_slug(filename: str) -> str:
+    # Table names stay lowercase-normalized (they're derived from filenames, not domain terms).
     stem = re.sub(r"\.json$", "", filename, flags=re.I)
-    return slugify(stem)
+    return re.sub(r"_+", "_", re.sub(r"[^0-9A-Za-z]+", "_", stem).strip("_")).lower() or "file"
 
 
 # ---------- walking ----------
@@ -77,8 +80,6 @@ def _walk(node: Any, fslug: str, path_parts: list[str], wrapper: dict, out: list
             rows.append(row)
             row_scalars_by_index.append(row_scalars)
         out.append(Table(name=table_name, rows=rows))
-        # Recurse into nested arrays/objects inside each item so they get their own flattened tables,
-        # carrying this row's scalars down as wrapper columns.
         for i, item in enumerate(node):
             item_wrapper = {**wrapper, **row_scalars_by_index[i], "_parent_position": i}
             for k, v in item.items():
@@ -94,7 +95,7 @@ def _walk(node: Any, fslug: str, path_parts: list[str], wrapper: dict, out: list
                 _walk(v, fslug, path_parts + [slugify(k)], new_wrapper, out)
 
 
-# ---------- type inference ----------
+# ---------- type inference (DuckDB dialect) ----------
 
 def _is_iso_dt(s: str) -> bool:
     return isinstance(s, str) and bool(ISO_DT_RE.match(s))
@@ -103,19 +104,16 @@ def _is_iso_dt(s: str) -> bool:
 def infer_type(values: list[Any]) -> str:
     non_null = [v for v in values if v is not None]
     if not non_null:
-        return "NVARCHAR(255)"
+        return "VARCHAR"
     if all(isinstance(v, bool) for v in non_null):
-        return "BIT"
+        return "BOOLEAN"
     if all(isinstance(v, int) and not isinstance(v, bool) for v in non_null):
         return "BIGINT"
     if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in non_null):
-        return "FLOAT"
+        return "DOUBLE"
     if all(_is_iso_dt(v) for v in non_null):
-        return "DATETIME2"
-    if all(isinstance(v, str) for v in non_null):
-        max_len = max(len(v) for v in non_null)
-        return "NVARCHAR(MAX)" if max_len > 4000 else f"NVARCHAR({max(50, min(4000, max_len * 2))})"
-    return "NVARCHAR(MAX)"
+        return "TIMESTAMP"
+    return "VARCHAR"
 
 
 def infer_schema(rows: list[dict]) -> dict[str, str]:
@@ -135,42 +133,37 @@ def infer_schema(rows: list[dict]) -> dict[str, str]:
 def _coerce(v: Any, sql_type: str) -> Any:
     if v is None:
         return None
-    if sql_type == "DATETIME2" and isinstance(v, str):
+    if sql_type == "TIMESTAMP" and isinstance(v, str):
         try:
             return datetime.fromisoformat(v.replace("Z", "+00:00"))
         except ValueError:
             return v
-    if sql_type == "BIT":
-        return 1 if v else 0
+    if sql_type == "BOOLEAN":
+        return bool(v)
     return v
 
 
 def create_and_load(table: Table, log: Callable[[str], None] | None = None) -> tuple[str, int]:
     log = log or (lambda _msg: None)
     schema = infer_schema(table.rows)
-    cols_ddl = ",\n    ".join(f"[{c}] {t} NULL" for c, t in schema.items())
-    drop = f"IF OBJECT_ID('dbo.[{table.name}]', 'U') IS NOT NULL DROP TABLE dbo.[{table.name}];"
-    create = f"CREATE TABLE dbo.[{table.name}] (\n    {cols_ddl}\n);"
+    cols_ddl = ",\n    ".join(f'"{c}" {t}' for c, t in schema.items())
+    create = f'CREATE OR REPLACE TABLE "{table.name}" (\n    {cols_ddl}\n);'
 
     log(f"schema inferred: {len(schema)} column(s)")
     with db.conn() as c:
-        cur = c.cursor()
-        log(f"DROP+CREATE dbo.[{table.name}]")
-        cur.execute(drop)
-        cur.execute(create)
-        c.commit()
+        log(f'CREATE OR REPLACE "{table.name}"')
+        c.execute(create)
 
         cols = list(schema.keys())
-        placeholders = ",".join(["%s"] * len(cols))
-        col_list = ",".join(f"[{c_}]" for c_ in cols)
-        insert = f"INSERT INTO dbo.[{table.name}] ({col_list}) VALUES ({placeholders})"
-        payload = [tuple(_coerce(r.get(c_), schema[c_]) for c_ in cols) for r in table.rows]
+        placeholders = ",".join(["?"] * len(cols))
+        col_list = ",".join(f'"{c_}"' for c_ in cols)
+        insert = f'INSERT INTO "{table.name}" ({col_list}) VALUES ({placeholders})'
+        payload = [list(_coerce(r.get(c_), schema[c_]) for c_ in cols) for r in table.rows]
         if payload:
             t0 = time.perf_counter()
             log(f"INSERT {len(payload)} row(s)...")
-            cur.executemany(insert, payload)
+            c.executemany(insert, payload)
             log(f"insert done in {time.perf_counter() - t0:.2f}s")
-        c.commit()
     return table.name, len(table.rows)
 
 
@@ -198,7 +191,7 @@ def ingest_file(
     results = []
     for t in tables:
         _check()
-        log(f"→ dbo.[{t.name}] ({len(t.rows)} row(s))")
+        log(f'→ "{t.name}" ({len(t.rows)} row(s))')
         results.append(create_and_load(t, log=log))
-        log(f"✓ dbo.[{t.name}] loaded")
+        log(f'✓ "{t.name}" loaded')
     return results
