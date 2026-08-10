@@ -6,18 +6,21 @@ from datetime import datetime
 
 import streamlit as st
 
-from lib import context, ingest
+from lib import blurbs, mongo
 
 log = logging.getLogger("ingest.page")
 
 st.set_page_config(page_title="Ingestion", layout="wide")
 st.title("Page 1 — Ingestion")
 
-st.write("Upload one or more JSON files. Each file's tabular arrays become DuckDB tables. Re-uploading a file **drops and recreates** its tables.")
+st.write(
+    "Upload JSON files. Each file's array-of-object nodes are inserted as raw documents "
+    "into MongoDB (collection `rows`), tagged with `_file` and `_path`. Re-uploading a "
+    "file **replaces** its documents. After ingest, a long semantic blurb is generated "
+    "per file and saved locally under `context_store/_files.json`."
+)
 
 files = st.file_uploader("JSON files", type=["json"], accept_multiple_files=True)
-
-st.caption(f"Semantic context is persisted to: `{context.context_dir()}` (one JSON file per table).")
 
 
 def _stamp(msg: str) -> str:
@@ -25,7 +28,6 @@ def _stamp(msg: str) -> str:
 
 
 def _start_ingest(payloads: list[tuple[str, bytes]]) -> None:
-    cancel_evt = threading.Event()
     log_q: queue.Queue[str] = queue.Queue()
     results: list[tuple[str, int]] = []
 
@@ -34,77 +36,47 @@ def _start_ingest(payloads: list[tuple[str, bytes]]) -> None:
         log_q.put(_stamp(msg))
 
     def worker():
-        context.ensure_meta_table()
         emit(f"starting: {len(payloads)} file(s)")
         for name, data in payloads:
-            if cancel_evt.is_set():
-                emit("ABORTED before " + name, logging.WARNING)
-                break
             emit(f"── {name} ──")
             try:
-                file_results = ingest.ingest_file(
-                    name,
-                    data,
-                    log=lambda m, _n=name: emit(f"  {m}"),
-                    cancel=cancel_evt.is_set,
-                )
-                for tname, n in file_results:
-                    if cancel_evt.is_set():
-                        emit(f"ABORTED before context {tname}", logging.WARNING)
-                        break
-                    emit(f'  context: "{tname}"')
-                    path = context.upsert_context(
-                        tname,
-                        log=lambda m: emit(f"    {m}"),
-                    )
-                    emit(f"  ↳ {path.name}")
-                    results.append((tname, n))
-            except ingest.Aborted:
-                emit(f"ABORTED during {name}", logging.WARNING)
-                break
+                n = mongo.ingest_file(name, data)
+                emit(f"  inserted {n} document(s)")
+                results.append((name, n))
             except Exception as e:
                 emit(f"ERROR in {name}: {e!r}", logging.ERROR)
         try:
-            menu_path = context.write_menu()
-            menu = context.load_menu() or {"tables": []}
-            emit(f"menu → {menu_path.name} ({len(menu['tables'])} table(s))")
+            emit("ensuring Atlas Search index...")
+            emit(f"  {mongo.ensure_search_index()}")
         except Exception as e:
-            emit(f"menu write FAILED: {e!r}", logging.ERROR)
+            emit(f"search index FAILED: {e!r}", logging.ERROR)
+        try:
+            emit("generating per-file semantic blurbs...")
+            blurbs.regenerate_all(log=lambda m: emit(f"  {m}"))
+        except Exception as e:
+            emit(f"blurb generation FAILED: {e!r}", logging.ERROR)
         log_q.put("__DONE__")
 
     t = threading.Thread(target=worker, daemon=True)
     t.start()
     st.session_state.ingest_state = {
         "thread": t,
-        "cancel": cancel_evt,
         "queue": log_q,
         "logs": [],
         "results": results,
         "done": False,
-        "aborted": False,
     }
 
 
 state = st.session_state.get("ingest_state")
 running = bool(state and not state["done"])
 
-col_a, col_b = st.columns([1, 1])
-with col_a:
-    ingest_clicked = st.button("Ingest", disabled=running or not files)
-with col_b:
-    if running:
-        if st.button("Abort", type="primary"):
-            state["cancel"].set()
-            state["aborted"] = True
-            st.rerun()
-
-if ingest_clicked and files:
+if st.button("Ingest", disabled=running or not files):
     payloads = [(f.name, f.getvalue()) for f in files]
     _start_ingest(payloads)
     st.rerun()
 
 if state:
-    # Drain queue into persistent log list.
     while True:
         try:
             item = state["queue"].get_nowait()
@@ -116,39 +88,57 @@ if state:
             state["logs"].append(item)
 
     with st.container(border=True):
-        header = "Ingesting..." if not state["done"] else ("Aborted" if state["aborted"] else "Done")
-        st.markdown(f"**{header}**  —  {len(state['results'])} table(s) loaded")
+        header = "Ingesting..." if not state["done"] else "Done"
+        st.markdown(f"**{header}**  —  {len(state['results'])} file(s) loaded")
         st.code("\n".join(state["logs"]) or "(waiting for first log line...)", language="log")
 
     if state["done"]:
-        if state["aborted"]:
-            st.warning("Ingestion aborted. Tables already committed remain in the DB.")
-        else:
-            st.success(f"Done. {len(state['results'])} table(s) total; semantic context files written.")
+        st.success(f"Done. {len(state['results'])} file(s) ingested.")
     else:
         time.sleep(0.4)
         st.rerun()
 
 st.divider()
-st.subheader("Context store")
+st.subheader("Mongo status")
 
-col1, col2 = st.columns([1, 1])
+col1, col2, col3 = st.columns(3)
 with col1:
-    if st.button("Refresh catalog"):
-        st.session_state["catalog_preview"] = context.load_all_contexts()
+    if st.button("List files in Mongo"):
+        try:
+            st.session_state["file_list"] = mongo.list_files()
+        except Exception as e:
+            st.error(f"Mongo error: {e}")
 with col2:
-    if st.button("Clear all context files", type="secondary"):
-        removed = context.clear_all_contexts()
-        st.session_state["catalog_preview"] = ""
-        st.warning(f"Removed {removed} context file(s).")
+    if st.button("Regenerate blurbs"):
+        try:
+            with st.spinner("Calling LLM per file..."):
+                blurbs.regenerate_all()
+            st.success("Blurbs regenerated.")
+        except Exception as e:
+            st.error(f"Blurb error: {e}")
+with col3:
+    if st.button("Clear collection", type="secondary"):
+        try:
+            n = mongo.clear_all()
+            st.warning(f"Dropped {n} document(s).")
+        except Exception as e:
+            st.error(f"Clear error: {e}")
 
-files_on_disk = context.list_context_files()
-if files_on_disk:
-    st.write(f"**{len(files_on_disk)} file(s) in `{context.context_dir()}`:**")
-    for p in files_on_disk:
-        st.write(f"- `{p.name}`")
+if "file_list" in st.session_state:
+    fl = st.session_state["file_list"]
+    if fl:
+        st.write(f"**{len(fl)} file(s) in collection `{mongo.COLLECTION}`:**")
+        st.dataframe(fl, use_container_width=True)
+    else:
+        st.info("Collection is empty.")
+
+st.divider()
+st.subheader("Per-file blurbs")
+
+entries = blurbs.load()
+if not entries:
+    st.info("No blurbs yet. Ingest, or click **Regenerate blurbs** above.")
 else:
-    st.info("No context files yet.")
-
-if "catalog_preview" in st.session_state:
-    st.code(st.session_state["catalog_preview"] or "(empty)")
+    for e in entries:
+        with st.expander(e["file"]):
+            st.write(e["blurb"])
